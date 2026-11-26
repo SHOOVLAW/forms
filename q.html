@@ -1,0 +1,421 @@
+<title>שאלון פתיחת תיק | SHOOV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: same phone-width column and tokens as the welcome page; one questionnaire step at a time, sticky progress bar. */
+:root{
+  --navy:#17294d; --navy-deep:#0f1d3a; --gold:#c9961e; --gold-soft:#f3e6c6;
+  --bg:#f6f7f9; --card:#ffffff; --fg:#0f1624; --muted:#5a6578; --line:#d7dce5; --bad:#b42318; --ok:#15803d; --chip:#eef1f6;
+  --font:"Rubik","Noto Sans Hebrew","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --navy:#2d4a86; --navy-deep:#0c1730; --gold:#dcae3c; --gold-soft:#3a2f14;
+  --bg:#0e1424; --card:#161e33; --fg:#eef1f7; --muted:#a7b0c2; --line:#2c3650; --bad:#f87171; --ok:#4ade80; --chip:#1f2a44; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --navy:#2d4a86; --navy-deep:#0c1730; --gold:#dcae3c; --gold-soft:#3a2f14;
+  --bg:#0e1424; --card:#161e33; --fg:#eef1f7; --muted:#a7b0c2; --line:#2c3650; --bad:#f87171; --ok:#4ade80; --chip:#1f2a44; color-scheme:dark }
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.55;direction:rtl;min-height:100%}
+*{box-sizing:border-box}
+.wrap{max-width:600px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px 14px}
+header.top img{height:34px;width:auto}
+header.top .phone{font-size:14px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums}
+h1,h2{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;font-weight:600}
+p{margin:0}
+.lead{color:var(--muted);font-size:15.5px;margin-top:4px}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:6px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{height:5px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.pl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px;gap:8px}
+.pl #sv{white-space:nowrap}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label.l{font-weight:500;font-size:16px}
+.f .rq{color:var(--gold)}
+.f .h{color:var(--muted);font-size:13.5px}
+.f .em{color:var(--bad);font-size:13.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err input,.err select,.err textarea{border-color:var(--bad)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:15.5px;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.err .seg button{border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{font:inherit;font-size:14.5px;background:var(--chip);color:var(--fg);border:1.5px solid transparent;border-radius:999px;padding:7px 13px;cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.types button{font:inherit;text-align:right;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.types b{font-weight:600;font-size:16px}
+.types small{color:var(--muted);font-size:13px}
+.types button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--navy);flex:0 0 auto}
+.chk a{color:var(--navy)}
+.doc{border:1.5px dashed var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.doc .dh b{font-weight:500}
+.doc label.up{font-size:14.5px;border:1.5px solid var(--navy);color:var(--navy);border-radius:9px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.doc input{display:none}
+.doc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.doc li{display:flex;gap:8px;align-items:center;min-width:0}
+.doc li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc li .ok{color:var(--ok)}
+.doc li button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.err.doc{border-color:var(--bad)}
+.nav{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;flex:1}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);font-weight:500;flex:0 0 auto}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px}
+.note{background:var(--gold-soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.msg{border:1.5px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.center{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.okc{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px}
+.big{font-size:26px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.ref{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+footer.sig{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a href="/"><img alt="SHOOV Law Firm" src="/logo.png"></a>
+    <a class="phone" href="tel:036213838">03-6213838</a>
+  </header>
+  <div class="prog" id="prog" hidden><div class="bar"><i id="pg"></i></div><div class="pl"><span id="sn"></span><span id="sv"></span></div></div>
+  <main id="main"><div class="spin"></div></main>
+  <footer class="sig">
+    <span>SHOOV - חברת עורכי דין</span>
+    <span>רחוב האלון 1, כפר תפוח · 03-6213838 · er@shoovlaw.com</span>
+    <span>הפרטים נשמרים אצלנו בלבד ומשמשים לטיפול בפנייה שלך.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+var TYPES=[
+ ['nk','נכות כללית','ביטוח לאומי'],['avoda','נפגעי עבודה','תאונת עבודה או מחלת מקצוע'],
+ ['td','תאונת דרכים','נזקי גוף'],['mshlv','תאונת דרכים בעבודה','שני תיקים: דרכים + עבודה'],
+ ['yeled','ילד נכה','ההורה ממלא עבור הילד'],['eiva','נפגעי פעולות איבה','ביטוח לאומי'],
+ ['mshbt','משרד הביטחון','הכרה בפגיעה בשירות'],['chav','נזקי גוף – חבויות','נפילה, רשלנות, תקיפה'],
+ ['gishur','גישור',''],['ypk','ייפוי כוח מתמשך',''],['klali','אחר / כללי','כל עניין אחר']];
+var TN={};TYPES.forEach(function(t){TN[t[0]]=t[1]});
+var BTL=['nk','avoda','mshlv','yeled','eiva','mshbt'];
+var MED=['nk','avoda','td','mshlv','yeled','eiva','mshbt','chav'];
+var EVT=['avoda','td','mshlv','chav','eiva'];
+var YN=['כן','לא'];
+var BANKS=['הפועלים (12)','לאומי (10)','דיסקונט (11)','מזרחי טפחות (20)','הבינלאומי (31)','מרכנתיל (17)','ירושלים (54)','הדואר (09)','וואן זירו (18)','אחר'];
+var INS=['הראל','מגדל','כלל','הפניקס','מנורה מבטחים','איילון','שלמה','ביטוח ישיר','AIG','ליברה','שומרה','הכשרה','לא ידוע'];
+
+// f: [key,label,type,opts]  type: t text, tel, mail, id, d date, tm time, a area, s select, yn, m multi, chk, file
+// o: {r:required, tt:[types], not:[types], if:[key,val], ex:sample, h:hint}
+function F(k,l,t,o,opts){o=o||{};o.k=k;o.l=l;o.t=t;o.opts=opts;return o}
+var S=[
+ {id:'type',title:'סוג העניין',lead:'במה מדובר? אם הגעת מקישור של המשרד, זה כבר מסומן.',all:1,f:[
+   F('consent','הסכמה לתקנון','chk',{r:1,ex:true})]},
+ {id:'me',title:'פרטים אישיים',lead:'כמו בתעודת הזהות.',all:1,f:[
+   F('first','שם פרטי (כולל שם אמצעי)','t',{r:1,ex:'ישראל'}),F('last','שם משפחה','t',{r:1,ex:'ישראלי'}),
+   F('id','מספר תעודת זהות','id',{r:1,ex:'123456782',h:'9 ספרות. נבדקת ספרת הביקורת.'}),F('idIssue','תאריך הנפקת ת"ז','d',{r:1,tt:['nk','avoda','mshlv','yeled'],ex:'2015-03-10',h:'מופיע בתעודה. נדרש בטופסי ביטוח לאומי.'}),
+   F('phone','טלפון נייד','tel',{r:1,ex:'050-1234567'}),F('email','מייל','mail',{r:1,ex:'israel@example.com'}),
+   F('dob','תאריך לידה','d',{r:1,not:['gishur','klali'],ex:'1978-06-21'}),F('gender','מין','s',{r:1,not:['gishur','klali'],ex:'זכר'},['זכר','נקבה','מעדיף/ה לא לומר']),
+   F('rel','קרבה לילד','s',{r:1,tt:['yeled'],ex:'אבא'},['אבא','אמא','אפוטרופוס','אחר']),
+   F('marital','מצב משפחתי','s',{r:1,not:['gishur','klali'],ex:'נשוי/אה'},['רווק/ה','נשוי/אה','גרוש/ה','אלמן/ה','ידוע/ה בציבור','פרוד/ה']),
+   F('street','כתובת מגורים','t',{r:1,not:['gishur'],ex:'הרצל 12, דירה 4',h:'רחוב, מספר ודירה'}),F('city','יישוב','t',{r:1,not:['gishur'],ex:'באר שבע'}),
+   F('hmo','קופת חולים','s',{r:1,tt:MED.filter(function(x){return x!=='yeled'}),ex:'כללית'},['כללית','מכבי','מאוחדת','לאומית'])]},
+ {id:'child',title:'פרטי הילד',tt:['yeled'],f:[
+   F('cFirst','שם פרטי של הילד','t',{r:1,ex:'נועה'}),F('cLast','שם משפחה','t',{r:1,ex:'ישראלי'}),
+   F('cId','ת"ז הילד','id',{r:1,ex:'000000018'}),F('cDob','תאריך לידה','d',{r:1,ex:'2017-09-02'}),
+   F('cGender','מין','s',{r:1,ex:'נקבה'},['זכר','נקבה']),F('cHmo','קופת חולים של הילד','s',{r:1,ex:'כללית'},['כללית','מכבי','מאוחדת','לאומית']),
+   F('dx','אבחנות','m',{r:1,ex:['ADHD','לקות למידה']},['ADHD','אוטיזם','אפילפסיה','סכרת נעורים','שיתוק מוחין (CP)','תסמונת דאון','עיכוב התפתחותי','לקות ראייה','לקות שמיעה','לקות למידה','מחלת לב','אסתמה','אחר']),
+   F('dxText','פירוט המצב הרפואי','a',{r:1,ex:'אובחנה בגיל 6. מטופלת בריטלין. קשיים בריכוז ובלימודים.'}),
+   F('cTreat','טיפולים קבועים','m',{ex:['אחר']},['דיאליזה','הזנה מיוחדת','חמצן','צנתור','ריפוי בעיסוק','אחר']),
+   F('aAtt','ADHD: קשיי קשב שאובחנו','m',{if:['dx','ADHD'],ex:['חוסר ריכוז','שכחה','הסחת דעת']},['חוסר ריכוז','שכחה','הסחת דעת','קושי בארגון','אי השלמת משימות']),
+   F('aImp','ADHD: אימפולסיביות','s',{if:['dx','ADHD'],ex:'בינונית'},['אין','קלה','בינונית','קשה']),
+   F('aMed','ADHD: טיפול תרופתי','yn',{if:['dx','ADHD'],ex:'כן'},YN),
+   F('aFrame','ADHD: מסגרת חינוכית','s',{if:['dx','ADHD'],ex:'רגילה עם סייעת'},['רגילה','רגילה עם סייעת','כיתה מקדמת','חינוך מיוחד'])]},
+ {id:'evt',title:'האירוע',lead:'מה קרה, מתי ואיפה.',tt:EVT,f:[
+   F('eType','סוג האירוע','s',{r:1,tt:['eiva'],ex:'ירי טילים'},['פיגוע','ירי טילים','ירי','אחר']),
+   F('eType2','סוג האירוע','s',{r:1,tt:['chav'],ex:'נפילה במקום ציבורי'},['נפילה במקום ציבורי','רשלנות רפואית','תקיפה','תאונה בעסק / בבית של אחר','אחר']),
+   F('claim','התביעה מוגשת כ','s',{r:1,tt:['avoda'],ex:'תאונת עבודה'},['תאונת עבודה','מחלת מקצוע']),
+   F('eDate','תאריך האירוע','d',{r:1,ex:'2026-10-14',h:'יום בשבוע מחושב לבד'}),F('eTime','שעה','tm',{r:1,ex:'07:45'}),
+   F('ePlace','מקום האירוע','t',{r:1,ex:'צומת גילת, כביש 25'}),
+   F('eWhere','היכן אירעה הפגיעה','s',{r:1,tt:['avoda','mshlv'],ex:'בדרך לעבודה'},['בדרך לעבודה','בדרך הביתה','במקום העבודה','מחוץ למקום העבודה תוך כדי עבודה']),
+   F('ePhys','נפגעת פיזית?','yn',{r:1,tt:['eiva'],ex:'כן'},YN),
+   F('eAnx','יש תסמינים נפשיים (חרדה, שינה, סיוטים)?','yn',{r:1,tt:['eiva'],ex:'כן'},YN),
+   F('eEvac','פונית מאזור לחימה?','yn',{tt:['eiva'],ex:'לא'},YN),
+   F('eDesc','תיאור האירוע','a',{r:1,ex:'נסעתי לעבודה, רכב פגע בי מאחור ברמזור. נפגעתי בצוואר ובגב.'}),
+   F('organ','האיבר שנפגע','t',{r:1,not:['eiva'],ex:'צוואר, גב תחתון'}),
+   F('wit','היו עדים?','yn',{r:1,ex:'כן'},YN),F('witD','שם וטלפון של העד','t',{if:['wit','כן'],ex:'משה כהן 052-0000000'}),
+   F('er','פונית לבית חולים / מוקד?','yn',{r:1,ex:'כן'},YN),F('firstCare','מי טיפל ראשון ומתי','t',{if:['er','כן'],ex:'סורוקה, מיון, באותו יום'}),
+   F('hosp','אושפזת?','yn',{r:1,ex:'לא'},YN),F('hospD','כמה זמן ואיפה','t',{if:['hosp','כן']}),
+   F('img','בוצעו בדיקות הדמיה?','yn',{r:1,ex:'כן'},YN),F('imgD','אילו','t',{if:['img','כן'],ex:'CT צוואר, MRI גב'}),
+   F('prior','היו מחלות או תאונות קודמות באותו אזור?','yn',{r:1,ex:'לא'},YN),F('priorD','פירוט','t',{if:['prior','כן']})]},
+ {id:'car',title:'הרכב והביטוח',tt:['td','mshlv'],f:[
+   F('role','תפקידך בתאונה','s',{r:1,ex:'נהג/ת'},['נהג/ת','נוסע/ת','הולך/ת רגל','רוכב/ת אופניים / קורקינט']),
+   F('carNo','מספר הרכב שבו היית','t',{ex:'12-345-67',h:'אם היית הולך/ת רגל, מספר הרכב הפוגע אם ידוע'}),
+   F('ins','חברת ביטוח חובה','s',{r:1,ex:'הראל'},INS),
+   F('police','דווח למשטרה?','yn',{r:1,ex:'כן'},YN)]},
+ {id:'work',title:'העבודה',tt:['avoda','mshlv'],f:[
+   F('emp','אופן ההעסקה בעת הפגיעה','s',{r:1,ex:'שכיר/ה'},['שכיר/ה','עצמאי/ת','מתנדב/ת','הכשרה מקצועית']),
+   F('employer','שם המעסיק / העסק','t',{r:1,ex:'אלקטרה בע"מ'}),F('empAddr','כתובת העסק','t',{r:1,ex:'אזור התעשייה עמק שרה, באר שבע'}),
+   F('build','נפגעת באתר בנייה?','yn',{r:1,ex:'לא'},YN),F('sec','את/ה מכוחות הביטחון?','yn',{r:1,ex:'לא'},YN),
+   F('owner','בעל/ת מניות או שליטה בעסק?','yn',{r:1,ex:'לא'},YN),F('kin','קרבה משפחתית למעסיק?','yn',{r:1,ex:'לא'},YN),F('kinD','מה הקרבה','t',{if:['kin','כן']}),
+   F('notice','מתי הודעת למעסיק','d',{r:1,ex:'2026-10-14'}),F('noticeTo','למי (שם ותפקיד)','t',{r:1,ex:'דני לוי, מנהל משמרת'}),
+   F('hours','שעות העבודה','s',{r:1,ex:'שעות קבועות'},['משמרות','שעות קבועות']),F('hoursD','מאיזו שעה עד איזו','t',{if:['hours','שעות קבועות'],ex:'08:00–17:00'}),
+   F('worked3','עבדת בחודש הפגיעה ובשלושת החודשים שלפניו?','yn',{r:1,ex:'כן'},YN),
+   F('stop','תאריך ושעה שהפסקת לעבוד','t',{r:1,ex:'14.10.2026 בשעה 07:45'}),
+   F('after','אחרי הפגיעה','s',{r:1,ex:'טרם חזרתי'},['טרם חזרתי','חזרתי באופן מלא','חזרתי חלקית','לא נעדרתי']),F('back','תאריך החזרה','d',{if:['after','חזרתי באופן מלא']}),
+   F('btlPay','קיבלת גמלה מביטוח לאומי?','yn',{r:1,ex:'לא'},YN),F('insClaim','הגשת תביעה לחברת ביטוח או צד ג׳?','yn',{r:1,ex:'לא'},YN),
+   F('taxEx','יש לך פטור ממס הכנסה?','yn',{r:1,ex:'לא'},YN)]},
+ {id:'nk',title:'המצב הרפואי והתעסוקתי',tt:['nk'],f:[
+   F('ill','מתי התחילו המחלה או התסמינים','d',{r:1,ex:'2024-02-01'}),
+   F('illD','במה מדובר','a',{r:1,ex:'כאבי גב כרוניים, פריצת דיסק L4-L5, דיכאון.'}),
+   F('tests','בדיקות בשנתיים האחרונות','m',{ex:['MRI','EMG']},['CT','MRI','EMG','אנדוסקופיה','אקו לב','צנתור','תפקודי ריאות','אחר']),
+   F('work15','עבודה ב-15 החודשים האחרונים','s',{r:1,ex:'עבדתי והפסקתי'},['לא עבדתי','עבדתי והפסקתי','אני עובד/ת']),
+   F('sick','דמי מחלה או ביטוח אובדן כושר','s',{r:1,ex:'לא'},['לא','כן, מהמעסיק','כן, מחברת ביטוח']),
+   F('acc','הנכות נגרמה מתאונה?','yn',{r:1,ex:'לא'},YN),F('mshbtAsk','פנית בעבר למשרד הביטחון?','yn',{r:1,ex:'לא'},YN),
+   F('welfare','טיפול בשנה האחרונה','m',{},['לשכה לשירותים חברתיים','מרפאה לבריאות הנפש'])]},
+ {id:'mshbt',title:'השירות והפגיעה',tt:['mshbt'],f:[
+   F('svc','סוג השירות בזמן הפגיעה','s',{r:1,ex:'מילואים'},['חובה','קבע','מילואים','משטרה','מג"ב','שב"ס','רבש"ץ / כיתת כוננות','אחר']),
+   F('svcRole','תפקיד בזמן הפגיעה','t',{r:1,ex:'לוחם'}),F('release','תאריך שחרור','d',{ex:'2025-01-30'}),
+   F('injT','סוג הפגיעה','s',{r:1,ex:'נפשית'},['פיזית','נפשית','מחלה']),
+   F('pDate','תאריך הפגיעה','d',{r:1,if:['injT','פיזית']}),F('pDesc','מה קרה','a',{r:1,if:['injT','פיזית']}),F('pRep','נכתב דוח אירוע חריג?','yn',{if:['injT','פיזית']},YN),
+   F('mKind','האם בגלל אירוע מסוים או לאורך זמן?','s',{r:1,if:['injT','נפשית'],ex:'לאורך זמן'},['אירוע מסוים','לאורך זמן']),
+   F('mDesc','פירוט האירועים והתסמינים','a',{r:1,if:['injT','נפשית'],ex:'שירות ממושך ברצועה מאוקטובר 2023. סיוטים, הימנעות, קשיי שינה.'}),
+   F('dDesc','איזו מחלה ואיך קשורה לשירות','a',{r:1,if:['injT','מחלה']}),
+   F('job','מצב תעסוקה היום','s',{r:1,ex:'עובד/ת'},['עובד/ת','לא עובד/ת כרגע','לא עבדתי מעולם']),
+   F('btlPrev','היו בקשות קודמות בביטוח לאומי?','yn',{r:1,ex:'לא'},YN),F('mRoad','האם זו תאונת דרכים?','yn',{r:1,ex:'לא'},YN)]},
+ {id:'chav',title:'הצד האחראי',lead:'נגד מי התביעה.',tt:['chav'],f:[
+   F('other','מי אחראי לדעתך','t',{r:1,ex:'עיריית באר שבע',h:'אדם, עסק, עירייה, בית חולים'}),
+   F('otherIns','ביטוח של הצד השני, אם ידוע','t',{}),F('reported','דיווחת למקום / למשטרה?','yn',{r:1,ex:'כן'},YN)]},
+ {id:'gishur',title:'הגישור',tt:['gishur'],f:[
+   F('gTopic','נושא','s',{r:1,ex:'משפחה'},['משפחה','עסקי','שכנים','עבודה','אחר']),
+   F('gDesc','במה מדובר בקצרה','a',{r:1,ex:'חלוקת דירה משותפת אחרי פרידה.'}),
+   F('oName','שם הצד השני','t',{r:1,ex:'רחל לוי'}),F('oPhone','טלפון הצד השני','tel',{ex:'052-7654321'}),F('oMail','מייל הצד השני','mail',{}),
+   F('oAgree','הצד השני מסכים לגישור?','s',{r:1,ex:'לא ידוע'},['כן','לא','לא ידוע'])]},
+ {id:'ypk',title:'ייפוי הכוח',tt:['ypk'],f:[
+   F('res','מקום מגורים קבוע','s',{r:1,ex:'ישראל'},['ישראל','חו"ל']),
+   F('aFirst','מיופה הכוח: שם פרטי','t',{r:1,ex:'דנה'}),F('aLast','שם משפחה','t',{r:1,ex:'ישראלי'}),
+   F('aId','ת"ז','id',{r:1,ex:'000000026'}),F('aPhone','טלפון','tel',{r:1,ex:'054-1112233'}),F('aRel','קרבה אליך','t',{r:1,ex:'בת'}),
+   F('alt','למנות מיופה כוח חלופי?','yn',{r:1,ex:'לא'},YN),
+   F('bFirst','חלופי: שם מלא','t',{r:1,if:['alt','כן']}),F('bId','חלופי: ת"ז','id',{r:1,if:['alt','כן']}),F('bPhone','חלופי: טלפון','tel',{r:1,if:['alt','כן']}),
+   F('scope','על מה יחול','m',{r:1,ex:['רכושי','רפואי','אישי']},['רכושי','רפואי','אישי','אפרט בפגישה']),
+   F('wishes','הנחיות מקדימות','a',{ex:'מבקש להישאר בביתי ככל האפשר.'}),
+   F('will','מעוניין/ת גם בצוואה?','yn',{ex:'כן'},YN)]},
+ {id:'klali',title:'העניין',tt:['klali'],f:[
+   F('kDesc','במה מדובר','a',{r:1,ex:'קיבלתי כתב תביעה מבעל הדירה.'}),F('kOther','הצד השני, אם יש','t',{}),
+   F('kDate','מועד חשוב (דיון, תאריך אחרון)','d',{})]},
+ {id:'bank',title:'חשבון בנק',lead:'לתשלום הגמלה. החשבון צריך להיות על שם המבוטח.',tt:BTL,f:[
+   F('bHolder','שם בעל/ת החשבון','t',{r:1,ex:'ישראל ישראלי'}),F('bHid','ת"ז בעל/ת החשבון','id',{r:1,ex:'123456782'}),
+   F('bank','בנק','s',{r:1,ex:'הפועלים (12)'},BANKS),F('branch','סניף','t',{r:1,ex:'612'}),F('acct','מספר חשבון','t',{r:1,ex:'123456'})]},
+ {id:'docs',title:'מסמכים',lead:'אפשר גם בהמשך, דרך קישור שנשלח. בטלפון אפשר לצלם ישר.',all:1,f:[]},
+ {id:'fin',title:'אישור ושליחה',all:1,f:[
+   F('noSummon','ביטוח לאומי רשאי לקבוע את הנכות על פי המסמכים, בלי זימון לוועדה','s',{r:1,tt:['nk','yeled'],ex:'מסכים/ה'},['מסכים/ה','מתנגד/ת']),
+   F('notes','משהו נוסף שחשוב לנו לדעת','a',{}),
+   F('news','אשמח לקבל עדכונים ומידע מהמשרד','chk',{}),
+   F('truth','אני מצהיר/ה שהפרטים נכונים ומלאים','chk',{r:1,ex:true})]}
+];
+var DOCS=[['idc','צילום ת"ז כולל ספח',1],['med','רשומות רפואיות',0,MED],['inj','תמונות של הפציעה',0,EVT],['scene','תמונות מהמקום',0,EVT],
+ ['lic','רישיון רכב ורישיון נהיגה',0,['td','mshlv']],['comp','תעודת ביטוח חובה',0,['td','mshlv']],['pol','אישור משטרה',0,['td','mshlv']],
+ ['pay','תלושי שכר (3 אחרונים)',0,['avoda','mshlv','nk']],['btlD','החלטות ופרוטוקולים מביטוח לאומי',0,['mshbt','nk']],['aIdc','צילום ת"ז של מיופה הכוח',0,['ypk']]];
+
+
+var st={type:null,v:{},files:{},i:0};
+function inT(o){var t=st.type; if(o.all) return true; if(o.tt&&o.tt.indexOf(t)<0) return false; if(o.not&&o.not.indexOf(t)>=0) return false; return true}
+function shown(f){ if(!inT(f)) return false; if(f.if){var x=st.v[f.if[0]]; return Array.isArray(x)?x.indexOf(f.if[1])>=0:x===f.if[1]} return true}
+function steps(){return S.filter(function(s){return s.all||!s.tt||inT(s)})}
+function docs(){return DOCS.filter(function(d){return !d[3]||d[3].indexOf(st.type)>=0})}
+function E(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e}
+function idOk(s){s=String(s||'').replace(/\D/g,''); if(s.length<5||s.length>9) return false; s=('000000000'+s).slice(-9); var n=0; for(var i=0;i<9;i++){var d=+s[i]*((i%2)+1); n+=d>9?d-9:d} return n%10===0}
+var DOW=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+// ---- runtime (welcome.shoov.co.il/q/<קוד> או /open/<סוג>) ----
+var API = '%%Q_API%%';
+var MEET = 'https://wkf.ms/3Ozjt9L';
+var main = document.getElementById('main'), prog = document.getElementById('prog');
+var tok = null, errs = {}, saving = false, demo = /[?&]demo=1/.test(location.search);
+function vid(){ try{ var v=localStorage.getItem('shoov_vid'); if(!v){ v=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,14); localStorage.setItem('shoov_vid',v);} return v; }catch(e){ return ''; } }
+function hit(ev, type){ try{ if(!API||demo) return; var b=JSON.stringify({fn:'hit',a:['q',ev,location.pathname.replace(/\/q\/.*/,'/q'),vid(),document.referrer,type||'']}); if(navigator.sendBeacon) navigator.sendBeacon(API,new Blob([b],{type:'text/plain'})); }catch(e){} }
+function call(fn, args){
+  if(demo) return Promise.resolve(fn==='start'?{tok:'demo'}:fn==='file'?{files:[]}:{});
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,a:args})}).then(function(r){return r.json()}).then(function(j){ if(!j.ok) throw new Error(j.err||'שגיאה'); return j.r; });
+}
+function lsGet(k){ try{return localStorage.getItem(k)}catch(e){return null} }
+function lsSet(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v) }catch(e){} }
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// files from server: [{k,name,id}] → st.files {k:[{name,id}]}
+function setFiles(arr){ st.files={}; (arr||[]).forEach(function(f){ (st.files[f.k]=st.files[f.k]||[]).push({name:f.name,id:f.id}); }); }
+
+function fail(t){ prog.hidden=true; main.innerHTML='<div class="card center"><h2>לא הצלחנו לפתוח את השאלון</h2><p class="lead">'+esc(t)+'</p><p>אפשר להתקשר: <a href="tel:036213838">03-6213838</a></p><a class="btn" href="/">לדף הראשי</a></div>'; }
+
+function boot(){
+  var m = location.pathname.match(/^\/q\/([a-f0-9]{16})\/?$/), o = location.pathname.match(/^\/open\/?([a-z]*)\/?$/);
+  if(m){ tok=m[1]; return openTok(); }
+  var t = o && TN[o[1]] ? o[1] : null;
+  if(t){ var saved=lsGet('q_tok_'+t); if(saved&&/^[a-f0-9]{16}$/.test(saved)){ history.replaceState(null,'','/q/'+saved); tok=saved; return openTok(); } }
+  st.type=t; st.i=0; hit('view',t); render();
+}
+function openTok(){
+  hit('view');
+  call('open',[tok,navigator.userAgent]).then(function(r){
+    if(r.st==='submitted'){ return done(null,r.first); }
+    st.type=r.type; st.v=r.data||{}; setFiles(r.files);
+    ['first','last','phone','email'].forEach(function(k){ if(!st.v[k]&&r[k]) st.v[k]=r[k]; });
+    var L=steps(); st.i=Math.min(Math.max((r.step||1)-1,0),L.length-1); st.resumed=st.i>0;
+    render();
+  }).catch(function(e){ fail(e.message); });
+}
+
+function render(){
+  var L=steps(), s=L[st.i]; errs=errs||{}; prog.hidden=false;
+  document.getElementById('pg').style.width=Math.round((st.i+1)/(L.length+1)*100)+'%';
+  document.getElementById('sn').textContent='שלב '+(st.i+1)+' מתוך '+L.length+' · '+label(s);
+  main.innerHTML=''; var card=E('div','card'); main.appendChild(card);
+  var hd=E('div'); hd.appendChild(E('h2','',label(s))); if(s.lead) hd.appendChild(E('p','lead',s.lead)); card.appendChild(hd);
+  if(st.resumed&&st.i>0){ card.appendChild(E('div','note','ממשיכים מאיפה שעצרת. כל מה שמילאת נשמר.')); st.resumed=false; }
+  if(st.msg){ card.appendChild(E('div','msg',st.msg)); st.msg=null; }
+  if(s.id==='type'){
+    var g=E('div','types'); TYPES.forEach(function(t){var b=E('button',t[0]===st.type?'on':''); b.type='button'; b.appendChild(E('b','',t[1])); if(t[2]) b.appendChild(E('small','',t[2]));
+      b.onclick=function(){st.type=t[0]; delete errs.type; render()}; g.appendChild(b)}); card.appendChild(g);
+    if(errs.type) card.appendChild(E('div','msg','צריך לבחור במה מדובר'));
+  }
+  if(s.id==='docs') docs().forEach(function(d){ card.appendChild(docBox(d)); });
+  var pair=null;
+  s.f.forEach(function(f){ if(!shown(f)) return; var w=field(f);
+    var half=['t','tel','mail','id','d','tm'].indexOf(f.t)>=0&&!f.h;
+    if(half){ if(!pair){pair=E('div','row2'); card.appendChild(pair)} pair.appendChild(w); if(pair.children.length===2) pair=null }
+    else { pair=null; card.appendChild(w) } });
+  var nav=E('div','nav');
+  if(st.i>0){var bk=E('button','btn ghost','חזרה'); bk.type='button'; bk.onclick=function(){collect(); st.i--; errs={}; render(); scrollTo(0,0)}; nav.appendChild(bk)}
+  var nx=E('button','btn',st.i===L.length-1?'שליחת השאלון':'המשך'); nx.type='button'; nx.id='nx'; nx.onclick=next; nav.appendChild(nx);
+  card.appendChild(nav);
+  if(demo){ var fl=E('button','link','מילוי לדוגמה'); fl.type='button'; fl.onclick=function(){sample(s)}; card.appendChild(fl); }
+}
+function label(s){return s.id==='me'&&st.type==='yeled'?'פרטי ההורה':s.title}
+function collect(){ [].forEach.call(main.querySelectorAll('input[id^=q_],textarea[id^=q_]'),function(i){ if(i.type!=='checkbox') st.v[i.id.slice(2)]=i.value; }); }
+
+function field(f){
+  var w=E('div','f'+(errs[f.k]?' err':'')), v=st.v[f.k];
+  if(f.t==='chk'){ var lab=E('label','chk'); var c=E('input'); c.type='checkbox'; c.id='c_'+f.k; c.checked=!!v; c.onchange=function(){st.v[f.k]=c.checked; delete errs[f.k]};
+    lab.appendChild(c); var sp=E('span'); if(f.k==='consent'){ sp.innerHTML='קראתי ואני מסכים/ה ל<a href="https://shoov.co.il/privacy" target="_blank" rel="noopener">תקנון ולמדיניות הפרטיות</a> של המשרד *'; } else sp.textContent=f.l+(f.r?' *':''); lab.appendChild(sp); w.appendChild(lab);
+    if(errs[f.k]) w.appendChild(E('div','em',errs[f.k])); return w; }
+  var l=E('label','l',f.l); l.htmlFor='q_'+f.k; if(f.r) l.appendChild(E('span','rq',' *')); w.appendChild(l);
+  if(f.t==='s'&&f.opts.length>6){ var sel=E('select'); sel.id='s_'+f.k; var o0=E('option','','בחירה…'); o0.value=''; sel.appendChild(o0);
+    f.opts.forEach(function(o){var op=E('option','',o); op.value=o; if(o===v) op.selected=true; sel.appendChild(op)}); sel.onchange=function(){collect(); st.v[f.k]=sel.value; delete errs[f.k]; render()}; w.appendChild(sel); }
+  else if(f.t==='s'||f.t==='yn'){ var sg=E('div','seg'); f.opts.forEach(function(o){var b=E('button',o===v?'on':'',o); b.type='button'; b.onclick=function(){collect(); st.v[f.k]=o; delete errs[f.k]; render()}; sg.appendChild(b)}); w.appendChild(sg); }
+  else if(f.t==='m'){ var ch=E('div','chips'); var cur=v||[]; f.opts.forEach(function(o){var b=E('button',cur.indexOf(o)>=0?'on':'',o); b.type='button';
+      b.onclick=function(){collect(); var a=(st.v[f.k]||[]).slice(); var i=a.indexOf(o); if(i>=0) a.splice(i,1); else a.push(o); st.v[f.k]=a; delete errs[f.k]; render()}; ch.appendChild(b)}); w.appendChild(ch); }
+  else if(f.t==='a'){ var ta=E('textarea'); ta.id='q_'+f.k; ta.value=v||''; w.appendChild(ta); }
+  else { var i=E('input'); i.id='q_'+f.k; i.type={tel:'tel',mail:'email',d:'date',tm:'time'}[f.t]||'text'; if(f.t==='id'){i.inputMode='numeric'; i.maxLength=9}
+    if(f.t==='tel'||f.t==='mail'||f.t==='id'){ i.dir='ltr'; i.style.textAlign='right'; }
+    i.autocomplete={first:'given-name',last:'family-name',phone:'tel',email:'email',street:'street-address',city:'address-level2'}[f.k]||'off';
+    i.value=v||''; if(f.k==='eDate') i.oninput=function(){ st.v.eDate=i.value; var h=document.getElementById('dowh'), d=new Date(i.value); if(h&&!isNaN(d)) h.textContent='יום '+DOW[d.getDay()]; };
+    w.appendChild(i); }
+  var hint=f.h; if(f.k==='eDate'&&v){var d=new Date(v); if(!isNaN(d)) hint='יום '+DOW[d.getDay()]}
+  if(hint){var h=E('div','h',hint); if(f.k==='eDate') h.id='dowh'; w.appendChild(h)}
+  if(errs[f.k]) w.appendChild(E('div','em',errs[f.k]));
+  return w;
+}
+
+// ---- מסמכים: עולים מיד לשרת, תמונות מוקטנות קודם ----
+function docBox(d){
+  var w=E('div','doc'+(errs[d[0]]?' err':'')); var hd=E('div','dh'); hd.appendChild(E('b','',d[1]+(d[2]?' *':'')));
+  var lb=E('label','up','צילום / קובץ'); var inp=E('input'); inp.type='file'; inp.multiple=true; inp.accept='image/*,application/pdf';
+  inp.onchange=function(){ collect(); var fs=[].slice.call(inp.files); inp.value=''; upAll(d[0],fs); };
+  lb.appendChild(inp); hd.appendChild(lb); w.appendChild(hd);
+  var ul=E('ul'); (st.files[d[0]]||[]).forEach(function(f){ var li=E('li'); li.appendChild(E('span','ok','✓')); li.appendChild(E('span','',f.name));
+    if(f.id){ var x=E('button','','הסרה'); x.type='button'; x.onclick=function(){ x.disabled=true; call('unfile',[tok,f.id]).then(function(r){ setFiles(r.files); render(); }).catch(function(e){ st.msg=e.message; render(); }); }; li.appendChild(x); }
+    else li.appendChild(E('span','h','עולה…'));
+    ul.appendChild(li); });
+  w.appendChild(ul); if(errs[d[0]]) w.appendChild(E('div','em','צריך לצרף')); return w;
+}
+function shrink(file){
+  return new Promise(function(res){
+    if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)||file.size<700000) return res(file);
+    var img=new Image(), u=URL.createObjectURL(file);
+    img.onload=function(){ var m=2000, k=Math.min(1,m/Math.max(img.width,img.height)); var c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(function(b){ res(b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file); },'image/jpeg',0.85); };
+    img.onerror=function(){ URL.revokeObjectURL(u); res(file); }; img.src=u;
+  });
+}
+function b64(file){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=rej; r.readAsDataURL(file); }); }
+function upAll(k,fs){
+  if(!fs.length) return; delete errs[k];
+  fs.forEach(function(f){ (st.files[k]=st.files[k]||[]).push({name:f.name,id:null}); }); render();
+  var chain=Promise.resolve(), last=null;
+  fs.forEach(function(f){ chain=chain.then(function(){ return shrink(f); }).then(function(g){ if(g.size>10*1024*1024) throw new Error('הקובץ '+f.name+' גדול מדי (עד 10MB)'); return b64(g).then(function(d){ return call('file',[tok,k,g.name,g.type,d]); }); }).then(function(r){ last=r.files; }); });
+  chain.then(function(){ if(last) setFiles(last); render(); }).catch(function(e){ st.msg='העלאה נכשלה: '+e.message+'. אפשר לנסות שוב.'; call('open',[tok,navigator.userAgent]).then(function(r){ setFiles(r.files); render(); }).catch(function(){ render(); }); });
+}
+
+function sample(s){
+  if(s.id==='type'&&!st.type) st.type='nk';
+  s.f.forEach(function(f){ if(inT(f)&&f.ex!=null&&(st.v[f.k]==null||st.v[f.k]==='')) st.v[f.k]=f.ex });
+  errs={}; render();
+}
+function validate(s){
+  errs={};
+  if(s.id==='type'&&!st.type) errs.type=1;
+  if(s.id==='docs') docs().forEach(function(d){ if(d[2]&&!(st.files[d[0]]||[]).length) errs[d[0]]=1 });
+  s.f.forEach(function(f){ if(!shown(f)) return; var v=st.v[f.k]; if(typeof v==='string') v=st.v[f.k]=v.trim();
+    var empty=v==null||v===''||v===false||(Array.isArray(v)&&!v.length);
+    if(f.r&&empty){errs[f.k]=f.t==='chk'?'צריך לאשר':'שדה חובה'; return}
+    if(empty) return;
+    if(f.t==='id'&&!idOk(v)) errs[f.k]='מספר ת"ז לא תקין – כדאי לבדוק שוב';
+    if(f.t==='tel'&&!/^0(5\d|[2-489]|7\d)\d{7}$/.test(String(v).replace(/[\s-]/g,''))) errs[f.k]='מספר טלפון לא תקין';
+    if(f.t==='mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) errs[f.k]='כתובת מייל לא תקינה';
+    if(f.t==='d'&&/eDate|ill|notice|pDate/.test(f.k)&&new Date(v).getTime()>Date.now()) errs[f.k]='התאריך עוד לא הגיע';
+  });
+  if(s.id==='docs'&&Object.keys(st.files).some(function(k){ return st.files[k].some(function(f){ return !f.id; }); })) { st.msg='עוד מעלים קבצים, רגע…'; return false; }
+  return !Object.keys(errs).length;
+}
+function next(){
+  collect(); var L=steps(), s=L[st.i], nx=document.getElementById('nx');
+  if(!validate(s)){render(); var e=main.querySelector('.err,.msg'); if(e) e.scrollIntoView({block:'center',behavior:'smooth'}); return}
+  if(saving) return; saving=true; nx.disabled=true; nx.textContent='שומר…';
+  var go=function(){ saving=false; if(st.i<L.length-1){ st.i++; L=steps(); render(); scrollTo(0,0); save(); } else finish(); };
+  var oops=function(e){ saving=false; st.msg='לא הצלחנו לשמור: '+e.message+'. בדוק את החיבור ונסה שוב.'; render(); };
+  if(!tok){ call('start',[st.type,navigator.userAgent,document.referrer]).then(function(r){ tok=r.tok; if(tok!=='demo'){ lsSet('q_tok_'+st.type,tok); history.replaceState(null,'','/q/'+tok); } hit('start',st.type); go(); }).catch(oops); return; }
+  if(st.i===L.length-1) return go();
+  go();
+}
+function save(){ var L=steps(); st.v.type=st.type; document.getElementById('sv').textContent='שומר…';
+  call('save',[tok,st.v,st.i+1,label(L[st.i]),L.length]).then(function(){ document.getElementById('sv').textContent='נשמר ✓'; }).catch(function(){ document.getElementById('sv').textContent='לא נשמר – ננסה שוב בשלב הבא'; }); }
+
+function answers(){
+  var out=[];
+  steps().forEach(function(s){ if(s.id==='docs') return;
+    if(s.id==='type') out.push({s:'סוג העניין',l:'סוג',v:TN[st.type]});
+    s.f.forEach(function(f){ if(!shown(f)) return; var v=st.v[f.k];
+      if(v==null||v===''||(Array.isArray(v)&&!v.length)) return;
+      if(f.t==='chk') v=v?'כן':'לא'; else if(Array.isArray(v)) v=v.join(', ');
+      else if(f.t==='d'){ var d=new Date(v); if(!isNaN(d)) v=d.toLocaleDateString('he-IL')+(f.k==='eDate'?' (יום '+DOW[d.getDay()]+')':''); }
+      out.push({s:label(s),l:f.l,v:String(v)}); }); });
+  docs().forEach(function(d){ (st.files[d[0]]||[]).forEach(function(f){ out.push({s:'מסמכים',l:d[1],v:f.name}); }); });
+  return out;
+}
+function finish(){
+  var nx=document.getElementById('nx'); nx.disabled=true; nx.textContent='שולח…';
+  st.v.type=st.type;
+  call('submit',[tok,st.v,answers(),navigator.userAgent]).then(function(r){ lsSet('q_tok_'+st.type,null); hit('submit',st.type); done(r.ref,st.v.first); })
+    .catch(function(e){ saving=false; st.msg='השליחה לא הצליחה: '+e.message+'. הכל נשמר – אפשר לנסות שוב.'; render(); });
+}
+function done(ref,first){
+  prog.hidden=true; scrollTo(0,0);
+  main.innerHTML='<div class="card center"><div class="okc">✓</div><h2>תודה'+(first?', '+esc(first):'')+'.</h2><p class="lead">השאלון הגיע אלינו. עורך דין יעבור עליו, ונחזור אליך.</p>'+(ref?'<p class="ref">מספר פנייה: '+esc(ref)+'</p>':'')+
+    '</div><div class="card" style="margin-top:14px"><h2 style="font-size:19px">הצעד הבא: פגישת ייעוץ</h2><p class="lead">אם עוד לא קבעת, אפשר לקבוע כאן בזמן שנוח לך. אם כבר קבעת, אין צורך לקבוע שוב.</p><a class="btn" href="'+MEET+'" target="_blank" rel="noopener">לקביעת פגישה</a><p class="lead" style="text-align:center">משהו דחוף? <a href="tel:036213838" style="color:inherit">03-6213838</a></p></div>';
+}
+boot();
+
+})();
+</script>
